@@ -102,7 +102,11 @@
         result.oldName = oldLeaf;
 
         // Capture the original file name exactly once before the first rename.
-        ZA.RoleStore.rememberOriginalFilename(item, oldLeaf);
+        if (!ZA.RoleStore.rememberOriginalFilename(item, oldLeaf)) {
+          result.status = "failed";
+          result.reasonKey = "result.failed.persistence";
+          return result;
+        }
 
         const tag = Roles.filenameTag(roleId, parent);
         const desired = Filename.render(ZA.Prefs.getString("filenameTemplate"), {

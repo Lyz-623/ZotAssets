@@ -368,13 +368,20 @@
           });
         } else {
           // Roles only: persist + in-title label, never touch files.
-          ZA.RoleStore.setRole(entry.item, entry.detectedRole);
-          await ZA.RoleManager.applyTitleDisplay(entry.item, entry.detectedRole);
-          res = {
-            status: "saved",
-            reasonKey: "result.roleSaved",
-            name: entry.name,
-          };
+          if (!ZA.RoleStore.setRole(entry.item, entry.detectedRole)) {
+            res = {
+              status: "failed",
+              reasonKey: "result.failed.persistence",
+              name: entry.name,
+            };
+          } else {
+            await ZA.RoleManager.applyTitleDisplay(entry.item, entry.detectedRole);
+            res = {
+              status: "saved",
+              reasonKey: "result.roleSaved",
+              name: entry.name,
+            };
+          }
         }
       } catch (e) {
         Log.error("applyPlan entry failed", e);

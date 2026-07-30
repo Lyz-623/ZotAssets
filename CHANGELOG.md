@@ -6,6 +6,24 @@ All notable changes to ZotAssets are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-07-30
+
+### Fixed
+- Bound generated PDF leaf names by UTF-8 byte length, preserving the `.pdf`
+  extension and collision suffixes so long multilingual titles do not exceed
+  common filesystem component limits.
+- Compare paths case-insensitively on Windows, preventing case-only renames from
+  incorrectly producing a `__2` collision suffix.
+- Stop before renaming when role data or the original filename cannot be
+  persisted, and report the storage failure instead of leaving inconsistent
+  state.
+- Recover safely when the stored role-data preference contains a valid JSON
+  value with the wrong shape, such as an array.
+
+### Added
+- Added automated regression tests for filename bounds, collision handling,
+  Windows path comparison, malformed role data, and persistence failures.
+
 ## [0.3.4] - 2026-06-14
 
 ### Changed
@@ -146,7 +164,8 @@ Initial prototype.
 - Build scripts: PowerShell (`build.ps1`, no Node) and Node (`build.js`).
 - README, testing checklist, and `update.json` template.
 
-[Unreleased]: https://github.com/Lyz-623/ZotAssets/compare/v0.3.4...HEAD
+[Unreleased]: https://github.com/Lyz-623/ZotAssets/compare/v0.3.5...HEAD
+[0.3.5]: https://github.com/Lyz-623/ZotAssets/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/Lyz-623/ZotAssets/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/Lyz-623/ZotAssets/compare/v0.3.2...v0.3.3
 [0.3.2]: https://github.com/Lyz-623/ZotAssets/compare/v0.3.1...v0.3.2

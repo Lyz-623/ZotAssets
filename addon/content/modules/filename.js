@@ -26,6 +26,42 @@
   // Max length budget for a single component (keeps total path well under
   // platform limits even with directories prefixed).
   const MAX_COMPONENT = 80;
+  // Keep the complete leaf name below common 255-byte filesystem limits while
+  // reserving room for collision suffixes and filesystem bookkeeping.
+  const MAX_FILENAME_BYTES = 240;
+
+  function utf8ByteLength(input) {
+    let bytes = 0;
+    for (const ch of String(input || "")) {
+      const cp = ch.codePointAt(0);
+      if (cp <= 0x7f) bytes += 1;
+      else if (cp <= 0x7ff) bytes += 2;
+      else if (cp <= 0xffff) bytes += 3;
+      else bytes += 4;
+    }
+    return bytes;
+  }
+
+  function truncateUtf8(input, maxBytes) {
+    let out = "";
+    let bytes = 0;
+    for (const ch of String(input || "")) {
+      const cp = ch.codePointAt(0);
+      const size = cp <= 0x7f ? 1 : cp <= 0x7ff ? 2 : cp <= 0xffff ? 3 : 4;
+      if (bytes + size > maxBytes) break;
+      out += ch;
+      bytes += size;
+    }
+    return out;
+  }
+
+  function fitLeafName(stem, suffix, ext) {
+    const tail = String(suffix || "") + String(ext || "");
+    const budget = Math.max(1, MAX_FILENAME_BYTES - utf8ByteLength(tail));
+    let fitted = truncateUtf8(stem, budget).replace(/[.\s]+$/, "");
+    if (!fitted) fitted = "Attachment";
+    return fitted + tail;
+  }
 
   const Filename = {
     /**
@@ -190,7 +226,7 @@
         .replace(/^[._\-\s]+/, "")
         .replace(/[._\-\s]+$/, "");
       if (!name) name = "Attachment";
-      return name + ".pdf";
+      return fitLeafName(name, "", ".pdf");
     },
 
     /**
@@ -205,13 +241,18 @@
       const stem = dot > 0 ? desiredLeaf.slice(0, dot) : desiredLeaf;
       const ext = dot > 0 ? desiredLeaf.slice(dot) : "";
 
-      let candidate = desiredLeaf;
+      let candidate = fitLeafName(stem, "", ext);
       let n = 1;
       // Cap attempts to avoid any pathological loop.
       for (let i = 0; i < 1000; i++) {
         const candidatePath = Compat.joinPath(dir, candidate);
         // If it is the file we are renaming, treat as free.
-        if (currentPath && candidatePath === currentPath) {
+        const isCurrent = currentPath && (
+          typeof Compat.pathsEqual === "function"
+            ? Compat.pathsEqual(candidatePath, currentPath)
+            : candidatePath === currentPath
+        );
+        if (isCurrent) {
           return candidate;
         }
         // eslint-disable-next-line no-await-in-loop
@@ -220,10 +261,11 @@
           return candidate;
         }
         n += 1;
-        candidate = stem + "__" + n + ext;
+        const suffix = "__" + n;
+        candidate = fitLeafName(stem, suffix, ext);
       }
       // Extreme fallback: timestamp suffix.
-      return stem + "__" + Date.now() + ext;
+      return fitLeafName(stem, "__" + Date.now(), ext);
     },
   };
 

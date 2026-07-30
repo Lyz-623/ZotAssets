@@ -1,6 +1,6 @@
 {
   "name": "zotassets",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "Zotero plugin to manage attachment asset roles, auto-classify libraries, and auto-rename PDFs. Compatible with Zotero 7, 8 and 9.",
   "license": "MIT",
   "author": "ZotAssets",
@@ -11,7 +11,8 @@
   },
   "scripts": {
     "build": "node scripts/build.js",
-    "build:ps": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1"
+    "build:ps": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build.ps1",
+    "test": "node --test tests/*.test.js"
   },
   "devDependencies": {
     "archiver": "^6.0.0"

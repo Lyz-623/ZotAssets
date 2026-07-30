@@ -105,6 +105,26 @@
       return dir.replace(/[\\/]+$/, "") + sep + name;
     },
 
+    /** Compare paths using Windows' case-insensitive path semantics. */
+    pathsEqual(left, right) {
+      if (!left || !right) return false;
+      let a = String(left).replace(/\\/g, "/");
+      let b = String(right).replace(/\\/g, "/");
+      let isWindows = false;
+      try {
+        isWindows =
+          (Services.appinfo && Services.appinfo.OS === "WINNT") ||
+          Zotero.isWin === true;
+      } catch (e) {
+        /* keep case-sensitive comparison */
+      }
+      if (isWindows) {
+        a = a.toLowerCase();
+        b = b.toLowerCase();
+      }
+      return a === b;
+    },
+
     async fileExists(path) {
       if (!path) return false;
       try {

@@ -51,6 +51,7 @@
       "result.failed.noFile": "File path could not be resolved.",
       "result.failed.missingFile": "File is missing on disk.",
       "result.failed.rename": "Rename failed (file may be locked or in use).",
+      "result.failed.persistence": "Role data could not be saved; no file was renamed.",
       "result.failed.generic": "Operation failed.",
 
       "fallback.author": "Unknown",
@@ -98,6 +99,7 @@
       "result.failed.noFile": "无法解析文件路径。",
       "result.failed.missingFile": "磁盘上的文件不存在。",
       "result.failed.rename": "重命名失败（文件可能被锁定或占用）。",
+      "result.failed.persistence": "无法保存角色数据；未重命名文件。",
       "result.failed.generic": "操作失败。",
 
       "fallback.author": "未知",

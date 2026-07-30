@@ -28,7 +28,7 @@
     try {
       const raw = ZA.Prefs.getString("roleData") || "{}";
       const obj = JSON.parse(raw);
-      return obj && typeof obj === "object" ? obj : {};
+      return obj && typeof obj === "object" && !Array.isArray(obj) ? obj : {};
     } catch (e) {
       Log.error("roleData parse failed; resetting to empty", e);
       return {};
@@ -37,8 +37,7 @@
 
   function saveAll(obj) {
     try {
-      ZA.Prefs.set("roleData", JSON.stringify(obj));
-      return true;
+      return ZA.Prefs.set("roleData", JSON.stringify(obj)) !== false;
     } catch (e) {
       Log.error("roleData save failed", e);
       return false;

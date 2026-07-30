@@ -126,7 +126,9 @@
         }
 
         // 1) Persist the role first so it survives even if renaming fails.
-        ZA.RoleStore.setRole(item, roleId);
+        if (!ZA.RoleStore.setRole(item, roleId)) {
+          return { status: "failed", reasonKey: "result.failed.persistence", name };
+        }
 
         // 2) Try to rename PDFs (engine enforces all PDF/linked/auto rules).
         const renameResult = await ZA.Rename.renameForRole(item, roleId, {
@@ -175,7 +177,9 @@
         if (!ZA.Compat.isAttachment(item)) {
           return { status: "skipped", reasonKey: "result.skipped.notAttachment", name };
         }
-        ZA.RoleStore.clearRole(item);
+        if (!ZA.RoleStore.clearRole(item)) {
+          return { status: "failed", reasonKey: "result.failed.persistence", name };
+        }
         await this.stripTitleDisplay(item);
 
         if (options.restoreFilename) {
