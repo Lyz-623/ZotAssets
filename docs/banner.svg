@@ -17,7 +17,7 @@
   <g font-family="Segoe UI, Arial, sans-serif" fill="#ffffff">
     <text x="248" y="118" font-size="64" font-weight="700">ZotAssets</text>
     <text x="250" y="166" font-size="28" fill="#dbe7fb">Attachment asset roles &amp; automatic PDF renaming for Zotero</text>
-    <text x="250" y="206" font-size="26" fill="#bcd2f4">Zotero 附件资产角色管理与 PDF 自动重命名 · 兼容 Zotero 7 / 8 / 9</text>
+    <text x="250" y="206" font-size="26" fill="#bcd2f4">Zotero 附件资产角色管理与 PDF 自动重命名 · 兼容 Zotero 7 / 8 / 9 / 10</text>
   </g>
   <g transform="translate(980,150)" font-family="Segoe UI, Arial, sans-serif">
     <rect x="0" y="-26" width="64" height="40" rx="8" fill="#ffffff" fill-opacity="0.14"/>

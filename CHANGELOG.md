@@ -6,6 +6,15 @@ All notable changes to ZotAssets are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-08-23
+
+### Changed
+- Confirmed compatibility with Zotero 10.0 and raised the manifest compatibility
+  ceiling to `10.0.*`, following Zotero's official plugin guidance.
+- Changed the packaged plugin description and repository marketplace description
+  source to Simplified Chinese.
+- Updated documentation and the manual compatibility matrix for Zotero 10.
+
 ## [0.3.5] - 2026-07-30
 
 ### Fixed
@@ -164,7 +173,8 @@ Initial prototype.
 - Build scripts: PowerShell (`build.ps1`, no Node) and Node (`build.js`).
 - README, testing checklist, and `update.json` template.
 
-[Unreleased]: https://github.com/Lyz-623/ZotAssets/compare/v0.3.5...HEAD
+[Unreleased]: https://github.com/Lyz-623/ZotAssets/compare/v0.3.6...HEAD
+[0.3.6]: https://github.com/Lyz-623/ZotAssets/compare/v0.3.5...v0.3.6
 [0.3.5]: https://github.com/Lyz-623/ZotAssets/compare/v0.3.4...v0.3.5
 [0.3.4]: https://github.com/Lyz-623/ZotAssets/compare/v0.3.3...v0.3.4
 [0.3.3]: https://github.com/Lyz-623/ZotAssets/compare/v0.3.2...v0.3.3

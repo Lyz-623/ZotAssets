@@ -1,7 +1,7 @@
 # ZotAssets — Test checklist
 
-Manual test plan for the prototype. Run against Zotero 7 first, then repeat the
-core rows on Zotero 8 / 9 betas as they become available. Logs are prefixed
+Manual test plan for the plugin. Run the release smoke test against Zotero 10.0,
+then repeat the core rows on supported older versions when available. Logs are prefixed
 `[ZotAssets]` (Error Console / Debug Output).
 
 ## 0. Setup
@@ -104,3 +104,4 @@ Use an imported PDF whose parent has author + year + title.
 - [ ] Zotero 7
 - [ ] Zotero 8
 - [ ] Zotero 9
+- [ ] Zotero 10.0

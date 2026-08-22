@@ -1,5 +1,5 @@
 /**
- * ZotAssets compatibility layer for Zotero 7 / 8 / 9.
+ * ZotAssets compatibility layer for Zotero 7 / 8 / 9 / 10.
  *
  * Centralizes every API that has differed (or may differ) across Zotero major
  * versions and the underlying Gecko platform, with graceful fallbacks:

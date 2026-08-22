@@ -4,7 +4,7 @@
  *
  * Self-contained: reads everything it needs from window.arguments[0] (passed by
  * content/modules/dialog.js) so it has no dependency on Zotero internals and
- * works identically across Zotero 7/8/9.
+ * works identically across Zotero 7/8/9/10.
  */
 var ZotAssetsDialog = {
   data: null,

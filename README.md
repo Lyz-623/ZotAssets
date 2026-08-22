@@ -9,7 +9,7 @@
 
 [Latest release](https://github.com/Lyz-623/ZotAssets/releases/latest) | [Changelog](CHANGELOG.md) | [Support](SUPPORT.md)
 
-Compatible with **Zotero 7 / 8 / 9** | Bootstrapped plugin, no overlay
+Compatible with **Zotero 7 / 8 / 9 / 10** | Bootstrapped plugin, no overlay
 
 </div>
 
@@ -164,7 +164,7 @@ addon/
     zotassets.js           Module loader and window orchestration
     roleDialog.xhtml/js     Optional XHTML role picker
     modules/
-      compat.js            Zotero 7/8/9 compatibility and PDF text access
+      compat.js            Zotero 7/8/9/10 compatibility and PDF text access
       classifier.js        Content-based role detection
       autoClassify.js      Scan, preview, apply, and progress handling
       roleManager.js       Set, clear, rename, and batch orchestration

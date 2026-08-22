@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "ZotAssets",
-  "version": "0.3.5",
-  "description": "Manage attachment asset roles (Main PDF, Supplement, Data, Code, ...), auto-classify a whole library, and auto-rename PDFs based on a template. Compatible with Zotero 7, 8 and 9.",
+  "version": "0.3.6",
+  "description": "管理 Zotero 附件的资产角色（正文 PDF、补充材料、数据、代码等），自动分类文库，并按模板安全重命名 PDF。兼容 Zotero 7 至 10。",
   "author": "ZotAssets",
   "homepage_url": "https://github.com/Lyz-623/ZotAssets",
   "icons": {
@@ -14,7 +14,7 @@
       "id": "zotassets@yunze.dev",
       "update_url": "https://github.com/Lyz-623/ZotAssets/releases/latest/download/update.json",
       "strict_min_version": "6.999",
-      "strict_max_version": "9.*"
+      "strict_max_version": "10.0.*"
     },
     "gecko": {
       "id": "zotassets@yunze.dev",

@@ -2,7 +2,7 @@
  * ZotAssets role editor dialog launcher.
  *
  * Primary UI: Services.prompt.select — a native, modal, single-selection picker
- * that is rock-solid across Zotero 7/8/9. It shows the current role in the
+ * that is rock-solid across Zotero 7/8/9/10. It shows the current role in the
  * window title and lets the user pick a new one, with OK/Cancel. This was chosen
  * over a custom XHTML dialog because the latter's accept wiring proved
  * version-fragile.

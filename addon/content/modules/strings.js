@@ -3,7 +3,7 @@
  *
  * We intentionally implement a tiny in-JS string table (en / zh-CN) instead of
  * relying on Fluent (.ftl) registration, because the menus and dialogs here are
- * built dynamically in JS and this approach is identical across Zotero 7/8/9.
+ * built dynamically in JS and this approach is identical across Zotero 7/8/9/10.
  *
  * Language selection: pref "language" ("auto" | "en" | "zh"). "auto" follows
  * Zotero's locale.

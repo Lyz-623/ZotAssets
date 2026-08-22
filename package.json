@@ -1,7 +1,7 @@
 {
   "name": "zotassets",
-  "version": "0.3.5",
-  "description": "Zotero plugin to manage attachment asset roles, auto-classify libraries, and auto-rename PDFs. Compatible with Zotero 7, 8 and 9.",
+  "version": "0.3.6",
+  "description": "Zotero 附件资产角色管理插件：支持文库自动分类，并按模板安全重命名 PDF；兼容 Zotero 7 至 10。",
   "license": "MIT",
   "author": "ZotAssets",
   "homepage": "https://github.com/Lyz-623/ZotAssets",
