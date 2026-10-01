@@ -12,9 +12,18 @@
   const Log = ZA.Log;
 
   // Matches a trailing " [SomeTag]" label added for in-title display.
-  const TITLE_SUFFIX = /\s*\[[^\]]*\]\s*$/;
+  const ROLE_TAGS = ZA.Roles.all().map((role) => role.tag).join("|");
+  const TITLE_SUFFIX = new RegExp("\\s*\\[(?:" + ROLE_TAGS + ")\\]\\s*$");
   // Matches a role label inserted before a PDF extension, e.g. "File [Main].pdf".
-  const PDF_TITLE_SUFFIX = /\s*\[[^\]]*\](\.pdf)\s*$/i;
+  const PDF_TITLE_SUFFIX = new RegExp("\\s*\\[(?:" + ROLE_TAGS + ")\\](\\.pdf)\\s*$", "i");
+
+  async function saveTitle(item) {
+    if (await ZA.Compat.saveItem(item) === false) {
+      const error = new Error("Attachment title could not be saved");
+      error.reasonKey = "result.failed.title";
+      throw error;
+    }
+  }
 
   function stripTitleRoleLabel(title) {
     return String(title || "")
@@ -73,17 +82,17 @@
           const base = stripTitleRoleLabel(title);
           if (base && base !== title) {
             item.setField("title", base);
-            await ZA.Compat.saveItem(item);
+            await saveTitle(item);
             return true;
           }
           return false;
         }
         item.setField("title", titleWithRoleLabel(title, tag));
-        await ZA.Compat.saveItem(item);
+        await saveTitle(item);
         return true;
       } catch (e) {
         Log.warn("applyTitleDisplay failed", e);
-        return false;
+        throw e;
       }
     },
 
@@ -99,13 +108,13 @@
         const base = stripTitleRoleLabel(title);
         if (base && base !== title) {
           item.setField("title", base);
-          await ZA.Compat.saveItem(item);
+          await saveTitle(item);
           return true;
         }
         return false;
       } catch (e) {
         Log.warn("stripTitleDisplay failed", e);
-        return false;
+        throw e;
       }
     },
 
@@ -161,7 +170,7 @@
         };
       } catch (e) {
         Log.error("setRole failed", e);
-        return { status: "failed", reasonKey: "result.failed.generic", name };
+        return { status: "failed", reasonKey: e.reasonKey || "result.failed.generic", name };
       }
     },
 
@@ -195,7 +204,7 @@
         return { status: "cleared", reasonKey: "result.cleared", name };
       } catch (e) {
         Log.error("clearRole failed", e);
-        return { status: "failed", reasonKey: "result.failed.generic", name };
+        return { status: "failed", reasonKey: e.reasonKey || "result.failed.generic", name };
       }
     },
 
@@ -216,7 +225,7 @@
         return renameResult;
       } catch (e) {
         Log.error("renameByRole failed", e);
-        return { status: "failed", reasonKey: "result.failed.generic", name };
+        return { status: "failed", reasonKey: e.reasonKey || "result.failed.generic", name };
       }
     },
 

@@ -128,6 +128,7 @@
         // No-op if the file already has the target name.
         if (uniqueLeaf === oldLeaf) {
           // Still make sure the title matches the file name.
+          result.newName = uniqueLeaf;
           await this._setTitle(item, uniqueLeaf);
           result.status = "renamed";
           result.reasonKey = "result.renamed";
@@ -144,6 +145,7 @@
         }
 
         // Keep the attachment title in sync with the new file name.
+        result.newName = uniqueLeaf;
         await this._setTitle(item, uniqueLeaf);
 
         result.status = "renamed";
@@ -153,7 +155,7 @@
       } catch (e) {
         Log.error("renameForRole threw", e);
         result.status = "failed";
-        result.reasonKey = "result.failed.generic";
+        result.reasonKey = e.reasonKey || "result.failed.generic";
         return result;
       }
     },
@@ -188,6 +190,7 @@
         result.oldName = oldLeaf;
         if (oldLeaf === original) {
           // Already named correctly; just sync the title.
+          result.newName = original;
           await this._setTitle(item, original);
           result.status = "renamed";
           result.reasonKey = "result.restored";
@@ -202,6 +205,7 @@
           result.reasonKey = "result.failed.rename";
           return result;
         }
+        result.newName = uniqueLeaf;
         await this._setTitle(item, uniqueLeaf);
         result.status = "renamed";
         result.reasonKey = "result.restored";
@@ -210,7 +214,7 @@
       } catch (e) {
         Log.error("restoreOriginal threw", e);
         result.status = "failed";
-        result.reasonKey = "result.failed.generic";
+        result.reasonKey = e.reasonKey || "result.failed.generic";
         return result;
       }
     },
@@ -218,11 +222,15 @@
     async _setTitle(item, title) {
       try {
         item.setField("title", title);
-        await ZA.Compat.saveItem(item);
+        if (await ZA.Compat.saveItem(item) === false) {
+          const error = new Error("Attachment title could not be saved");
+          error.reasonKey = "result.failed.title";
+          throw error;
+        }
         return true;
       } catch (e) {
         Log.warn("_setTitle failed", e);
-        return false;
+        throw e;
       }
     },
   };

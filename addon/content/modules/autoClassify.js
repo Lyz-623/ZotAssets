@@ -385,7 +385,7 @@
         }
       } catch (e) {
         Log.error("applyPlan entry failed", e);
-        res = { status: "failed", reasonKey: "result.failed.generic", name: entry.name };
+        res = { status: "failed", reasonKey: e.reasonKey || "result.failed.generic", name: entry.name };
       }
       ZA.RoleManager._tally(summary, res);
       prog.update(i, total);

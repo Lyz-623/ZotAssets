@@ -1,6 +1,6 @@
 {
   "name": "zotassets",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "Zotero 附件资产角色管理插件：支持文库自动分类，并按模板安全重命名 PDF；兼容 Zotero 7 至 10。",
   "license": "MIT",
   "author": "ZotAssets",

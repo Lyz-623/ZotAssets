@@ -52,6 +52,7 @@
       "result.failed.missingFile": "File is missing on disk.",
       "result.failed.rename": "Rename failed (file may be locked or in use).",
       "result.failed.persistence": "Role data could not be saved; no file was renamed.",
+      "result.failed.title": "Attachment title could not be saved; the role or file name may already have changed. Retry to synchronize the title.",
       "result.failed.generic": "Operation failed.",
 
       "fallback.author": "Unknown",
@@ -100,6 +101,7 @@
       "result.failed.missingFile": "磁盘上的文件不存在。",
       "result.failed.rename": "重命名失败（文件可能被锁定或占用）。",
       "result.failed.persistence": "无法保存角色数据；未重命名文件。",
+      "result.failed.title": "无法保存附件标题；角色或文件名可能已更新，请重试以同步标题。",
       "result.failed.generic": "操作失败。",
 
       "fallback.author": "未知",

@@ -17,7 +17,7 @@ test("release metadata is synchronized for Zotero 10", () => {
   const updates = readJSON("update.json").addons["zotassets@yunze.dev"].updates;
   const latest = updates.at(-1);
 
-  assert.equal(pkg.version, "0.3.6");
+  assert.equal(pkg.version, "0.3.7");
   assert.equal(manifest.version, pkg.version);
   assert.match(manifest.description, /[\u3400-\u9fff]/);
   assert.equal(manifest.applications.zotero.strict_max_version, "10.0.*");
@@ -25,6 +25,6 @@ test("release metadata is synchronized for Zotero 10", () => {
   assert.equal(latest.applications.zotero.strict_max_version, "10.0.*");
   assert.equal(
     latest.update_link,
-    "https://github.com/Lyz-623/ZotAssets/releases/download/v0.3.6/ZotAssets-0.3.6.xpi"
+    `https://github.com/Lyz-623/ZotAssets/releases/download/v${pkg.version}/ZotAssets-${pkg.version}.xpi`
   );
 });

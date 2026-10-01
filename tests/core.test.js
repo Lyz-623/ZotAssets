@@ -134,7 +134,7 @@ test("role operations stop when persistence fails", async () => {
   let renameCalled = false;
   const za = {
     Log: { error() {}, warn() {} },
-    Roles: { isValid() { return true; } },
+    Roles: { isValid() { return true; }, all() { return [{ tag: "Main" }]; } },
     Compat: { isAttachment() { return true; } },
     RoleStore: {
       setRole() { return false; },
@@ -160,4 +160,80 @@ test("role operations stop when persistence fails", async () => {
   assert.equal(setResult.reasonKey, "result.failed.persistence");
   assert.equal(clearResult.reasonKey, "result.failed.persistence");
   assert.equal(renameCalled, false);
+});
+
+test("filename metadata is literal and cannot expand replacement syntax or placeholders", () => {
+  const za = { Log: { warn() {} }, Prefs: { DEFAULTS: {} }, Compat: {} };
+  loadModule("addon/content/modules/filename.js", baseContext(za));
+  assert.equal(za.Filename.render("{parentTitle}_{role}.pdf", {
+    parentTitle: "Cost $& $$ $` $' {role}", role: "Main",
+  }), "Cost $& $$ $` $' {role}_Main.pdf");
+});
+
+function titleContext(saveOK) {
+  const za = {
+    Log: { error() {}, warn() {} },
+    Prefs: { getBool() { return true; } },
+    Compat: {
+      isAttachment() { return true; },
+      async getParentItem() { return {}; },
+      async saveItem() { return saveOK; },
+    },
+    RoleStore: { clearRole() { return true; }, setRole() { return true; } },
+    Rename: { async renameForRole() { return { status: "skipped" }; } },
+  };
+  const ctx = baseContext(za);
+  loadModule("addon/content/modules/roles.js", ctx);
+  loadModule("addon/content/modules/roleManager.js", ctx);
+  return za;
+}
+
+function titleItem(initial) {
+  let title = initial;
+  return { id: 1, getField() { return title; }, setField(field, value) { title = value; } };
+}
+
+test("role labels preserve user bracketed title content and normalize legacy labels", async () => {
+  const za = titleContext(true);
+  for (const initial of ["Study [2026].pdf", "Study [draft]", "Study [].pdf"]) {
+    const item = titleItem(initial);
+    await za.RoleManager.applyTitleDisplay(item, "supplement");
+    await za.RoleManager.stripTitleDisplay(item);
+    assert.equal(item.getField("title"), initial);
+  }
+  for (const initial of ["Study.pdf [Main]", "Study [Main].pdf"]) {
+    const item = titleItem(initial);
+    await za.RoleManager.applyTitleDisplay(item, "supplement");
+    assert.equal(item.getField("title"), "Study [Supplement].pdf");
+  }
+});
+
+test("failed title saves are reported for setting and clearing roles", async () => {
+  const za = titleContext(false);
+  assert.equal((await za.RoleManager.setRole(titleItem("Study.pdf"), "main_pdf")).status, "failed");
+  assert.equal((await za.RoleManager.clearRole(titleItem("Study [Main].pdf"))).status, "failed");
+});
+
+test("PDF rename reports a title save failure even after the file was renamed", async () => {
+  const za = {
+    Log: { error() {}, warn() {} },
+    Prefs: { getBool() { return true; }, getString() { return "{role}.pdf"; } },
+    Compat: {
+      isFileAttachment() { return true; }, isLinkedFileAttachment() { return false; },
+      contentType() { return "application/pdf"; },
+      async getParentItem() { return {}; }, async getFilePath() { return "/old.pdf"; },
+      async fileExists() { return true; }, leafName() { return "old.pdf"; }, parentDir() { return "/"; },
+      async renameAttachmentFile() { return { ok: true }; }, async saveItem() { return false; },
+    },
+    RoleStore: { rememberOriginalFilename() { return true; } },
+    Roles: { filenameTag() { return "Main"; } },
+    Filename: {
+      render() { return "Main.pdf"; }, firstAuthorLastName() {}, year() {}, parentTitle() {},
+      async ensureUnique() { return "Main.pdf"; },
+    },
+  };
+  loadModule("addon/content/modules/rename.js", baseContext(za));
+  const result = await za.Rename.renameForRole(titleItem("old.pdf"), "main_pdf");
+  assert.equal(result.status, "failed");
+  assert.equal(result.newName, "Main.pdf");
 });

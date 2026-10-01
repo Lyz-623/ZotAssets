@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "ZotAssets",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "管理 Zotero 附件的资产角色（正文 PDF、补充材料、数据、代码等），自动分类文库，并按模板安全重命名 PDF。兼容 Zotero 7 至 10。",
   "author": "ZotAssets",
   "homepage_url": "https://github.com/Lyz-623/ZotAssets",

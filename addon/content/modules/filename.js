@@ -209,11 +209,10 @@
         role: roleInput === "" ? "" : this.sanitizeComponent(roleInput, "Other"),
       };
 
-      let name = tpl
-        .replace(/\{firstAuthorLastName\}/g, safe.firstAuthorLastName)
-        .replace(/\{year\}/g, safe.year)
-        .replace(/\{parentTitle\}/g, safe.parentTitle)
-        .replace(/\{role\}/g, safe.role);
+      // Substitute once with a callback: metadata is literal text, including
+      // dollar replacement tokens and strings that resemble placeholders.
+      let name = tpl.replace(/\{(firstAuthorLastName|year|parentTitle|role)\}/g,
+        (match, key) => safe[key]);
 
       // Ensure a .pdf extension exactly once.
       name = name.replace(/\.pdf$/i, "");
